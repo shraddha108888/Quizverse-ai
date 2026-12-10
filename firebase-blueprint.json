@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, PII, and cumulative learning statistics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["learner", "admin"] },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "streak": { "type": "number" },
+        "lastQuizDate": { "type": "string", "maxLength": 20 },
+        "totalQuizzes": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "totalCorrect": { "type": "number" },
+        "bestScore": { "type": "number" },
+        "totalTimeSeconds": { "type": "number" },
+        "badges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "email", "role", "xp", "level", "streak", "totalQuizzes", "totalQuestions", "totalCorrect", "bestScore", "totalTimeSeconds", "badges", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard statistics derived from real quiz attempts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "xp": { "type": "number" },
+        "weeklyXp": { "type": "number" },
+        "monthlyXp": { "type": "number" },
+        "level": { "type": "number" },
+        "totalQuizzes": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "streak": { "type": "number" },
+        "topSubject": { "type": "string", "maxLength": 80 },
+        "badges": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "xp", "weeklyXp", "monthlyXp", "level", "totalQuizzes", "accuracy", "streak", "topSubject", "badges", "isPublic", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "AI-generated or custom quiz assessment containing questions and configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Expert", "Adaptive"] },
+        "mode": { "type": "string", "enum": ["practice", "exam", "challenge"] },
+        "timeLimitSeconds": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "questions": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "isDaily": { "type": "boolean" },
+        "dailyDate": { "type": "string", "maxLength": 20 },
+        "battleCode": { "type": "string", "maxLength": 24 },
+        "attemptsCount": { "type": "number" },
+        "avgScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "title", "description", "subject", "topic", "difficulty", "mode", "timeLimitSeconds", "questionCount", "questions", "isPublic", "isDaily", "attemptsCount", "avgScore", "createdAt", "updatedAt"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Shared question bank item with crowd performance telemetry for difficulty calibration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "fill_blank", "multi_select"] },
+        "authorDifficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Expert"] },
+        "prompt": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "options": { "type": "array" },
+        "correctAnswers": { "type": "array" },
+        "hint": { "type": "string", "maxLength": 400 },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "totalAttempts": { "type": "number" },
+        "correctAttempts": { "type": "number" },
+        "totalTimeSeconds": { "type": "number" },
+        "reportCount": { "type": "number" },
+        "reportReason": { "type": "string", "maxLength": 300 },
+        "isApproved": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "quizId", "creatorId", "subject", "topic", "type", "authorDifficulty", "prompt", "options", "correctAnswers", "hint", "explanation", "totalAttempts", "correctAttempts", "totalTimeSeconds", "reportCount", "isApproved", "isPublic", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed quiz attempt with per-question telemetry, confidence calibration, and score.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Expert", "Adaptive"] },
+        "mode": { "type": "string", "enum": ["practice", "exam", "challenge"] },
+        "score": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "speedBonus": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "confidenceCalibration": { "type": "number" },
+        "questionResults": { "type": "array" },
+        "battleId": { "type": "string", "maxLength": 128 },
+        "isDaily": { "type": "boolean" },
+        "dailyDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "username", "quizId", "quizTitle", "subject", "topic", "difficulty", "mode", "score", "xpEarned", "speedBonus", "correctCount", "totalQuestions", "timeTakenSeconds", "confidenceCalibration", "questionResults", "isDaily", "createdAt"]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Incorrectly answered question saved in user's Mistake Notebook for targeted revision.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Expert"] },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "fill_blank", "multi_select"] },
+        "prompt": { "type": "string", "maxLength": 1000 },
+        "options": { "type": "array" },
+        "correctAnswers": { "type": "array" },
+        "lastSelectedAnswers": { "type": "array" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "mistakeCount": { "type": "number" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "questionId", "quizId", "subject", "topic", "difficulty", "type", "prompt", "options", "correctAnswers", "lastSelectedAnswers", "explanation", "mistakeCount", "mastered", "createdAt", "updatedAt"]
+    },
+    "BookmarkEntry": {
+      "title": "BookmarkEntry",
+      "description": "Bookmarked question saved by a user for quick review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard", "Expert"] },
+        "type": { "type": "string", "enum": ["mcq", "true_false", "fill_blank", "multi_select"] },
+        "prompt": { "type": "string", "maxLength": 1000 },
+        "options": { "type": "array" },
+        "correctAnswers": { "type": "array" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "questionId", "subject", "topic", "difficulty", "type", "prompt", "options", "correctAnswers", "explanation", "createdAt"]
+    },
+    "QuizDraft": {
+      "title": "QuizDraft",
+      "description": "In-progress quiz session state saved for seamless resumption.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentIndex": { "type": "number" },
+        "answers": { "type": "object" },
+        "flaggedIds": { "type": "array" },
+        "confidenceMap": { "type": "object" },
+        "elapsedSeconds": { "type": "number" },
+        "remainingSeconds": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quizId", "userId", "currentIndex", "answers", "flaggedIds", "confidenceMap", "elapsedSeconds", "remainingSeconds", "updatedAt"]
+    },
+    "QuizBattle": {
+      "title": "QuizBattle",
+      "description": "Shared multiplayer Quiz Battle room linking friends to the same quiz.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "battleCode": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "quizTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "quizId", "battleCode", "hostId", "hostName", "quizTitle", "subject", "isPublic", "createdAt"]
+    },
+    "BattleParticipant": {
+      "title": "BattleParticipant",
+      "description": "Participant score entry inside a Quiz Battle.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "score", "correctCount", "totalQuestions", "timeTakenSeconds", "completedAt"]
+    },
+    "DailyQuizRecord": {
+      "title": "DailyQuizRecord",
+      "description": "Daily challenge quiz pointer keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "quizId", "title", "subject", "topic", "isPublic", "createdAt"]
+    },
+    "DailyLeaderboardEntry": {
+      "title": "DailyLeaderboardEntry",
+      "description": "Daily quiz completion score for a user on a given day.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "score": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "score", "xpEarned", "timeTakenSeconds", "completedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "assignedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "assignedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and learning statistics"
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeEntry" },
+      "description": "User mistake notebook entries"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkEntry" },
+      "description": "User bookmarked questions"
+    },
+    "/users/{userId}/drafts/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizDraft" },
+      "description": "In-progress quiz drafts for resumption"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard entries without PII"
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Generated and custom quizzes"
+    },
+    "/questionBank/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankItem" },
+      "description": "Question bank items and population telemetry"
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable quiz attempt history and analytics"
+    },
+    "/quizBattles/{battleId}": {
+      "schema": { "$ref": "#/entities/QuizBattle" },
+      "description": "Multiplayer Quiz Battle rooms"
+    },
+    "/quizBattles/{battleId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/BattleParticipant" },
+      "description": "Participants and scores in a Quiz Battle"
+    },
+    "/dailyQuizzes/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyQuizRecord" },
+      "description": "Daily quiz registry keyed by date"
+    },
+    "/dailyQuizzes/{dateKey}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/DailyLeaderboardEntry" },
+      "description": "Daily leaderboard entries"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role directory"
+    }
+  }
+}

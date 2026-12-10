@@ -1,0 +1,6 @@
+{
+  "name": "QUIZVERSE — Smart Learning & Assessment Platform",
+  "description": "AI-powered quiz generation, adaptive testing, weakness diagnostics, and real-time learning analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
